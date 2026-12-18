@@ -1,0 +1,92 @@
+.power-timer-alarm-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 99px;
+    box-shadow: none;
+}
+
+.power-timer-alarm-btn StIcon {
+    icon-size: 15px;
+    -st-icon-style: symbolic;
+}
+
+.power-timer-input-box {
+    spacing: 6px;
+    padding: 2px 0;
+}
+
+.power-timer-input-header {
+    font-size: 9pt;
+    font-weight: 600;
+    opacity: 0.72;
+}
+
+.power-timer-input-row {
+    spacing: 6px;
+}
+
+.power-timer-entry {
+    width: 72px;
+    height: 30px;
+    min-height: 18px;
+    padding: 4px 10px;
+    margin: 0;
+    border-radius: 10px;
+    font-size: 10pt;
+}
+
+.power-timer-entry-error,
+.power-timer-entry-error:focus {
+    border: 1.5px solid #e01b24 !important;
+}
+
+.power-timer-unit-label {
+    font-size: 9.5pt;
+    opacity: 0.72;
+    padding-left: 2px;
+    padding-right: 4px;
+}
+
+.power-timer-go-btn,
+.power-timer-cancel-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 99px;
+    box-shadow: none;
+}
+
+.power-timer-go-btn StIcon,
+.power-timer-cancel-btn StIcon {
+    icon-size: 15px;
+    -st-icon-style: symbolic;
+}
+
+.power-timer-status-box {
+    spacing: 8px;
+    padding: 2px 0;
+}
+
+.power-timer-status-icon {
+    icon-size: 15px;
+    -st-icon-style: symbolic;
+}
+
+.power-timer-status-label {
+    font-size: 9.5pt;
+    font-weight: 600;
+}
+
+.power-timer-panel-box {
+    spacing: 5px;
+}
+
+.power-timer-panel-icon {
+    icon-size: 15px;
+    -st-icon-style: symbolic;
+}
+
+.power-timer-panel-label {
+    font-weight: 600;
+}

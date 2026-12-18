@@ -1,0 +1,8 @@
+{
+  "uuid": "power-timer@upovnik.github.io",
+  "name": "Power Timer",
+  "description": "Schedule Lock, Suspend, Restart, or Power Off in minutes directly from the GNOME Quick Settings Power Off menu, with a live top-bar countdown.",
+  "url": "https://github.com/upovnik/gnome-power-timer",
+  "shell-version": ["48", "49", "50", "51"],
+  "session-modes": ["user", "unlock-dialog"]
+}
