@@ -6,6 +6,10 @@ Schedule **Lock**, **Suspend**, **Restart**, or **Power Off** in minutes directl
 
 ![Power Timer Preview](screenshots/ego-preview.png)
 
+### Theme Previews
+
+![Theme Previews](screenshots/themes-grid.png)
+
 ## Features
 
 - Adds alarm buttons next to **Lock**, **Suspend**, **Restart…**, and **Power Off…** inside the Quick Settings **Power Off** menu.
