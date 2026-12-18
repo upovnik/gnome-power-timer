@@ -100,9 +100,21 @@ export default class PowerTimerExtension extends Extension {
         // This extension uses the 'unlock-dialog' session mode strictly to keep
         // an active countdown timer running if the screen locks before expiry.
         // All UI elements, buttons, and keyboard inputs are hidden while locked.
-        this._cancelTimer();
-        this._clearSource('_focusIdleId');
-        this._clearSource('_initIdleId');
+        if (this._tickId) {
+            GLib.source_remove(this._tickId);
+            this._tickId = 0;
+        }
+        if (this._focusIdleId) {
+            GLib.source_remove(this._focusIdleId);
+            this._focusIdleId = 0;
+        }
+        if (this._initIdleId) {
+            GLib.source_remove(this._initIdleId);
+            this._initIdleId = 0;
+        }
+
+        this._activeAction = null;
+        this._deadlineUs = 0;
 
         if (this._cancellable) {
             this._cancellable.cancel();
@@ -129,29 +141,27 @@ export default class PowerTimerExtension extends Extension {
         this._separator?.destroy();
         this._separator = null;
 
+        this._entry?.destroy();
+        this._entry = null;
+        this._inputHeader?.destroy();
+        this._inputHeader = null;
         this._inputItem?.destroy();
         this._inputItem = null;
-        this._inputHeader = null;
-        this._entry = null;
 
+        this._statusLabel?.destroy();
+        this._statusLabel = null;
         this._statusItem?.destroy();
         this._statusItem = null;
-        this._statusLabel = null;
 
+        this._panelLabel?.destroy();
+        this._panelLabel = null;
+        this._panelStatusItem?.destroy();
+        this._panelStatusItem = null;
         this._indicator?.destroy();
         this._indicator = null;
-        this._panelLabel = null;
-        this._panelStatusItem = null;
 
         this._powerMenu = null;
         this._pendingAction = null;
-    }
-
-    _clearSource(prop) {
-        if (this[prop]) {
-            GLib.source_remove(this[prop]);
-            this[prop] = 0;
-        }
     }
 
     _onSessionModeUpdated() {
@@ -403,7 +413,10 @@ export default class PowerTimerExtension extends Extension {
 
         this._syncUi();
 
-        this._clearSource('_focusIdleId');
+        if (this._focusIdleId) {
+            GLib.source_remove(this._focusIdleId);
+            this._focusIdleId = 0;
+        }
         this._focusIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
             this._focusIdleId = 0;
             if (!Main.sessionMode.isLocked)
@@ -413,7 +426,10 @@ export default class PowerTimerExtension extends Extension {
     }
 
     _hideInput() {
-        this._clearSource('_focusIdleId');
+        if (this._focusIdleId) {
+            GLib.source_remove(this._focusIdleId);
+            this._focusIdleId = 0;
+        }
         this._pendingAction = null;
         if (this._inputItem)
             this._inputItem.visible = false;
@@ -442,7 +458,10 @@ export default class PowerTimerExtension extends Extension {
     }
 
     _startTimer(actionId, minutes) {
-        this._clearSource('_tickId');
+        if (this._tickId) {
+            GLib.source_remove(this._tickId);
+            this._tickId = 0;
+        }
         this._activeAction = actionId;
         this._deadlineUs = GLib.get_monotonic_time() + Math.round(minutes * 60 * 1_000_000);
 
@@ -451,7 +470,10 @@ export default class PowerTimerExtension extends Extension {
     }
 
     _cancelTimer() {
-        this._clearSource('_tickId');
+        if (this._tickId) {
+            GLib.source_remove(this._tickId);
+            this._tickId = 0;
+        }
         this._activeAction = null;
         this._deadlineUs = 0;
         this._syncUi();
