@@ -2,6 +2,10 @@
 
 Schedule **Lock**, **Suspend**, **Restart**, or **Power Off** in minutes directly from the GNOME Quick Settings **Power Off** menu, with a live countdown in the top bar.
 
+## Screenshots
+
+![Power Timer Preview](screenshots/ego-preview.png)
+
 ## Features
 
 - Adds alarm buttons next to **Lock**, **Suspend**, **Restart…**, and **Power Off…** inside the Quick Settings **Power Off** menu.
